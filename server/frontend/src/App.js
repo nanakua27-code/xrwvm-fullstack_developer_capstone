@@ -1,8 +1,8 @@
+import Dealers from './components/Dealers/Dealers';
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import LoginPanel from "./components/Login/Login";
 import Register from "./components/Register/Register";
-import Dealers from "./components/Dealers/Dealers";
 
 function App() {
   return (

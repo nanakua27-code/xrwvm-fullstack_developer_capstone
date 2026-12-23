@@ -1,18 +1,68 @@
-# Uncomment the imports before you add the code
-# from django.urls import path
+from django.urls import path
 from django.conf.urls.static import static
 from django.conf import settings
-# from . import views
+
+from . import views
 
 app_name = 'djangoapp'
+
 urlpatterns = [
-    # # path for registration
 
-    # path for login
-    # path(route='login', view=views.login_user, name='login'),
+    # User registration
+    path(
+        'register',
+        views.registration,
+        name='register'
+    ),
 
-    # path for dealer reviews view
+    # User login
+    path(
+        'login',
+        views.login_user,
+        name='login'
+    ),
 
-    # path for add a review view
+    # User logout
+    path(
+        'logout',
+        views.logout_request,
+        name='logout'
+    ),
 
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    # Fetch all dealerships
+    path(
+        'get_dealers',
+        views.get_dealerships,
+        name='get_dealers'
+    ),
+
+    # Fetch reviews for a dealer
+    path(
+        'dealer/<int:dealer_id>/reviews',
+        views.get_dealer_reviews,
+        name='dealer_reviews'
+    ),
+
+    # Fetch dealership details
+    path(
+        'dealer/<int:dealer_id>',
+        views.get_dealer_details,
+        name='dealer_details'
+    ),
+
+    # Add review
+    path(
+        'add_review',
+        views.add_review,
+        name='add_review'
+    ),
+    path(
+        'get_cars',
+        views.get_cars,
+        name='getcars'
+),
+
+] + static(
+    settings.MEDIA_URL,
+    document_root=settings.MEDIA_ROOT
+)

@@ -17,13 +17,12 @@ const Dealerships = require('./dealership');
 
 // Load JSON data
 const reviews_data = JSON.parse(
-  fs.readFileSync('reviews.json', 'utf8')
+  fs.readFileSync('./data/reviews.json', 'utf8')
 );
 
 const dealerships_data = JSON.parse(
-  fs.readFileSync('dealerships.json', 'utf8')
+  fs.readFileSync('./data/dealerships.json', 'utf8')
 );
-
 // Connect to MongoDB and initialize data
 async function initializeDatabase() {
   try {

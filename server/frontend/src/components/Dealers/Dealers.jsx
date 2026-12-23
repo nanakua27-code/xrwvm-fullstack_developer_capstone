@@ -28,7 +28,9 @@ const Dealers = () => {
         const dealers = Array.isArray(data)
           ? data
           : data.dealers || [];
-
+        if (!Array.isArray(dealers)) {
+            throw new Error("Unexpected dealership response format");
+            }
         setAllDealers(dealers);
         setDealersList(dealers);
 

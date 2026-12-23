@@ -1,56 +1,118 @@
 import requests
 import os
 from dotenv import load_dotenv
+from urllib.parse import urlencode, quote
 
 load_dotenv()
 
-backend_url = os.getenv('backend_url', default="http://localhost:3030")
-sentiment_analyzer_url = os.getenv('sentiment_analyzer_url', default="http://localhost:5050/")
+backend_url = "http://localhost:3030"
+
+
+sentiment_analyzer_url = os.getenv(
+    'sentiment_analyzer_url',
+    default="http://localhost:5050/"
+).rstrip('/') + '/'
+
+
+# --------------------------------------------------
+# GET REQUEST
+# --------------------------------------------------
 
 def get_request(endpoint, **kwargs):
-    params = ""
+    request_url = backend_url + '/' + endpoint.lstrip('/')
+
     if kwargs:
-        for key, value in kwargs.items():
-            params += key + "=" + value + "&"
+        request_url += '?' + urlencode(kwargs)
 
-    request_url = backend_url + endpoint
-    if params:
-        request_url += "?" + params
+    print(f"GET from {request_url}")
 
-    print("GET from {} ".format(request_url))
     try:
-        response = requests.get(request_url)
+        response = requests.get(
+            request_url,
+            timeout=10
+        )
+
+        response.raise_for_status()
+
         return response.json()
-    except Exception as e:
-        print(f"Network exception occurred: {e}")
+
+    except requests.RequestException as error:
+        print(f"Network exception occurred: {error}")
         return None
 
+    except ValueError as error:
+        print(f"Invalid JSON response: {error}")
+        return None
+
+
+# --------------------------------------------------
+# REVIEW SENTIMENT ANALYSIS
+# --------------------------------------------------
+
 def analyze_review_sentiments(text):
-    request_url = sentiment_analyzer_url + "analyze/" + text
-    print("GET from sentiment analyzer service at {}".format(request_url))
+
+    encoded_text = quote(str(text), safe='')
+
+    request_url = (
+        sentiment_analyzer_url +
+        "analyze/" +
+        encoded_text
+    )
+
+    print(
+        "GET from sentiment analyzer service at "
+        f"{request_url}"
+    )
+
     try:
-        response = requests.get(request_url)
+        response = requests.get(
+            request_url,
+            timeout=10
+        )
+
         if response.status_code == 200:
             sentiment_data = response.json()
-            return sentiment_data.get('sentiment', 'neutral')
-        else:
-            print(f"Error from sentiment service: {response.status_code}")
-            return "neutral"
-    except Exception as e:
-        print(f"Exception in sentiment analysis: {e}")
+
+            return sentiment_data.get(
+                'sentiment',
+                'neutral'
+            )
+
+        print(
+            f"Error from sentiment service: "
+            f"{response.status_code}"
+        )
+
         return "neutral"
 
-def post_review(data_dict):
-    # Placeholder for posting review code
-    # You can implement this function to send POST requests to backend API
-    pass
+    except Exception as error:
+        print(f"Exception in sentiment analysis: {error}")
+        return "neutral"
+
+
+# --------------------------------------------------
+# POST REVIEW
+# --------------------------------------------------
 
 def post_review(data_dict):
+
     request_url = backend_url + "/insert_review"
+
     try:
-        response = requests.post(request_url, json=data_dict)
-        print(response.json())
+        response = requests.post(
+            request_url,
+            json=data_dict,
+            timeout=10
+        )
+
+        response.raise_for_status()
+
         return response.json()
-    except Exception as e:
-        print(f"Network exception occurred: {e}")
+
+    except requests.RequestException as error:
+        print(f"Network exception occurred: {error}")
+        return None
+
+    except ValueError as error:
+        print(f"Invalid JSON response: {error}")
         return None

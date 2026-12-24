@@ -48,7 +48,7 @@ jobs:
 
       - name: Configure JSHint
         run: |
-          echo '{ "esversion": 6, "node": true }' > .jshintrc
+          echo '{ "esversion": 8, "node": true, "sub" : true }' > .jshintrc
 
       - name: Run Linter
         run: |

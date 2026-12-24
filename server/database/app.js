@@ -184,9 +184,7 @@ app.post('/insert_review', async (req, res) => {
     const latestReview = await Reviews.findOne()
       .sort({ id: -1 });
 
-    const new_id = latestReview
-      ? Number(latestReview.id) + 1
-      : 1;
+    const new_id = latestReview ? Number(latestReview.id) + 1 : 1;
 
     // Create new review
     const review = new Reviews({

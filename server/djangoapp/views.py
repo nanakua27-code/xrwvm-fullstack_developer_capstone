@@ -137,7 +137,6 @@ def get_dealerships(request, state="All"):
 
         if dealerships is None:
             return JsonResponse({
-                "status": 502,
                 "error": "Unable to retrieve dealerships"
             }, status=502)
 
@@ -146,14 +145,12 @@ def get_dealerships(request, state="All"):
             "dealers": dealerships
         })
 
-    except Exception:
+    except Exception as e:
         logger.exception("Error fetching dealerships")
 
         return JsonResponse({
-            "status": 500,
-            "error": "Error retrieving dealerships"
+            "error": str(e)
         }, status=500)
-
 
 # --------------------------------------------------
 # GET DEALERSHIP DETAILS

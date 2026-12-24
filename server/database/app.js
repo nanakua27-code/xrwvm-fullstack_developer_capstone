@@ -26,8 +26,10 @@ const dealerships_data = JSON.parse(
 // Connect to MongoDB and initialize data
 async function initializeDatabase() {
   try {
-    await mongoose.connect('mongodb://mongo_db:27017/', {
-      dbName: 'dealershipsDB'
+    const mongoURI = process.env.MONGO_URI || 'mongodb://mongo_db:27017/';
+
+    await mongoose.connect(mongoURI, {
+        dbName: 'dealershipsDB'
     });
 
     console.log('Connected to MongoDB successfully');

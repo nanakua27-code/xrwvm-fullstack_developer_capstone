@@ -62,28 +62,23 @@ const PostReview = () => {
   }
 
   }
-  const get_dealer = async ()=>{
-    const res = await fetch(dealer_url, {
-      method: "GET"
-    });
+  const get_dealer = async () => {
+    const res = await fetch(dealer_url);
     const retobj = await res.json();
-    
-    if(retobj.status === 200) {
-      let dealerobjs = Array.from(retobj.dealer)
-      if(dealerobjs.length > 0)
-        setDealer(dealerobjs[0])
-    }
-  }
 
-  const get_cars = async ()=>{
-    const res = await fetch(carmodels_url, {
-      method: "GET"
-    });
+    if (retobj.status === 200 && retobj.dealer) {
+        setDealer(retobj.dealer);
+    }
+};
+
+  const get_cars = async () => {
+    const res = await fetch(carmodels_url);
     const retobj = await res.json();
-    
-    let carmodelsarr = Array.from(retobj.CarModels)
-    setCarmodels(carmodelsarr)
-  }
+
+    if (Array.isArray(retobj.CarModels)) {
+        setCarmodels(retobj.CarModels);
+    }
+};
   useEffect(() => {
     get_dealer();
     get_cars();
